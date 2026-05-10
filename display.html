@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center;">Registered Users</h2>
+
+<table id="userTable">
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+    </tr>
+
+</table>
+
+<script>
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let table = document.getElementById("userTable");
+
+    users.forEach(function(user){
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = user.name;
+        row.insertCell(1).innerHTML = user.email;
+        row.insertCell(2).innerHTML = user.password;
+
+    });
+
+</script>
+
+</body>
+</html>
